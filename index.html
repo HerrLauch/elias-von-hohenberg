@@ -142,6 +142,16 @@ button:disabled {
   margin: 25px;
 }
 
+.diary-image {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 25px auto;
+  border: 5px solid #98774c;
+  box-shadow: 0 5px 15px #38281755;
+}
+
 @media(max-width: 600px) {
   body { padding: 8px; }
   .book {
@@ -201,6 +211,7 @@ const entries = [
 {
 date: "14. Januar 1937 · Rom, Italien",
 title: "Eine ungewöhnliche Spur",
+  image: "images/eintrag-1.png",
 paragraphs: [
 "Es ist ein merkwürdiger Zufall, dass mir ausgerechnet heute ein Gegenstand in die Hände gefallen ist, der meine bisherigen Forschungen möglicherweise in eine völlig neue Richtung lenken wird.",
 "Ein steinernes Relief aus einer privaten Sammlung. Seine Herkunft ist ungeklärt. Die dargestellte Figur scheint ungewöhnlich groß zu sein. Am unteren Rand befinden sich Zeichen, deren Bedeutung ich bislang nicht bestimmen konnte.",
@@ -301,6 +312,14 @@ function showEntry(index) {
     p.textContent = text;
     content.appendChild(p);
   });
+
+if (entry.image) {
+  const img = document.createElement("img");
+  img.src = entry.image;
+  img.alt = "Archäologische Skizze des rätselhaften Fundes in Rom";
+  img.className = "diary-image";
+  content.appendChild(img);
+}
 
   document.getElementById("back").disabled = index === 0;
   document.getElementById("next").textContent =
