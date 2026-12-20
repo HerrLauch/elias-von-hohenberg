@@ -2,69 +2,240 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Die Aufzeichnungen von Elias von Hohenberg</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #211b13;
-      color: #e8d5ad;
-      font-family: Georgia, serif;
-      text-align: center;
-    }
-    main {
-      max-width: 650px;
-      margin: 24px;
-      padding: 45px 30px;
-      border: 1px solid #8b7047;
-      background: #382c1d;
-      box-shadow: 0 0 50px #0008;
-    }
-    .date {
-      letter-spacing: 4px;
-      font-size: 13px;
-      color: #bda477;
-    }
-    h1 {
-      font-size: clamp(30px, 6vw, 48px);
-      font-weight: normal;
-    }
-    p {
-      line-height: 1.8;
-    }
-    button {
-      margin-top: 25px;
-      padding: 14px 28px;
-      background: #a17b42;
-      color: #1d170f;
-      border: none;
-      font: bold 16px Georgia, serif;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #c5a36d;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das Tagebuch von Elias von Hohenberg</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #51402b 0%, #21180f 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  color: #382817;
+  font-family: Georgia, serif;
+}
+
+.book {
+  width: 100%;
+  max-width: 760px;
+  min-height: 580px;
+  padding: 55px 65px;
+  position: relative;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 10% 10%, #fff1c9 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 90%, #b99a62 0%, transparent 35%),
+    linear-gradient(135deg, #e8d5a9, #cbb27e);
+  border: 9px solid #6c4b2c;
+  box-shadow:
+    0 0 0 3px #24180e,
+    0 20px 60px #000b,
+    inset 0 0 45px #8b633d;
+  animation: appear 1.8s ease;
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #94734a;
+  pointer-events: none;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.symbol {
+  font-size: 42px;
+  margin-bottom: 20px;
+  color: #76552e;
+}
+
+.date {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #795b36;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 49px);
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 28px 0;
+}
+
+.subtitle {
+  font-size: 19px;
+  font-style: italic;
+  color: #745634;
+  margin-bottom: 35px;
+}
+
+.line {
+  width: 100px;
+  height: 1px;
+  background: #8c6b40;
+  margin: 30px auto;
+}
+
+.description {
+  max-width: 490px;
+  margin: auto;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+button {
+  margin-top: 40px;
+  padding: 16px 35px;
+  border: 1px solid #604321;
+  background: #654728;
+  color: #f0dfb8;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #382516;
+  transform: scale(1.04);
+}
+
+.hidden {
+  display: none;
+}
+
+.entry {
+  text-align: left;
+  animation: appear 1s ease;
+}
+
+.entry h2 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: normal;
+}
+
+.entry p {
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.entry .date {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .book {
+    padding: 45px 28px;
+    min-height: 520px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <main>
-    <div class="date">PRIVATES FORSCHUNGSTAGEBUCH · 1937</div>
-    <h1>Die Aufzeichnungen<br>von Elias von Hohenberg</h1>
-    <p>
-      Manche Geheimnisse sollten niemals ans Licht kommen.
-      Doch manche warten nur darauf, entdeckt zu werden.
-    </p>
-    <p>
-      Wenn Sie diese Zeilen lesen, haben Sie vermutlich
-      gefunden, wonach ich so lange gesucht habe.
-    </p>
-    <button onclick="alert('Die Expedition beginnt bald ...')">
-      Aufzeichnungen öffnen
-    </button>
-  </main>
+
+<main class="book" id="cover">
+
+  <div class="symbol">✧</div>
+
+  <div class="date">
+    Privates Forschungstagebuch · 1937
+  </div>
+
+  <h1>
+    Die Aufzeichnungen<br>
+    von Elias von Hohenberg
+  </h1>
+
+  <div class="subtitle">
+    Ein Bericht über vergessene Orte und verborgene Wahrheiten
+  </div>
+
+  <div class="line"></div>
+
+  <div class="description">
+    Manche Geheimnisse sollten niemals ans Licht kommen.
+
+    <br><br>
+
+    Doch manche warten nur darauf, entdeckt zu werden.
+
+    <br><br>
+
+    Wenn Sie diese Zeilen lesen, haben Sie vermutlich
+    gefunden, wonach ich so lange gesucht habe.
+  </div>
+
+  <button onclick="openDiary()">
+    Tagebuch öffnen
+  </button>
+
+</main>
+
+<main class="book entry hidden" id="diary">
+
+  <div class="date">14. Januar 1937 · Rom</div>
+
+  <h2>Eine ungewöhnliche Spur</h2>
+
+  <div class="line"></div>
+
+  <p>
+    Es ist ein merkwürdiger Zufall, dass mir ausgerechnet
+    heute ein Gegenstand in die Hände gefallen ist, der
+    meine bisherigen Forschungen möglicherweise in eine
+    völlig neue Richtung lenken wird.
+  </p>
+
+  <p>
+    Ein steinernes Relief aus einer privaten Sammlung.
+    Seine Herkunft ist ungeklärt. Die dargestellte Figur
+    scheint ungewöhnlich groß zu sein. Am unteren Rand
+    befinden sich Zeichen, deren Bedeutung ich bislang
+    nicht bestimmen konnte.
+  </p>
+
+  <p>
+    Eines dieser Zeichen begegnet mir immer wieder.
+    Ich werde der Sache weiter nachgehen müssen.
+  </p>
+
+  <div class="line"></div>
+
+  <p style="text-align:center; font-style:italic;">
+    Weitere Aufzeichnungen folgen ...
+  </p>
+
+</main>
+
+<script>
+function openDiary() {
+  document.getElementById("cover").classList.add("hidden");
+  document.getElementById("diary").classList.remove("hidden");
+}
+</script>
+
 </body>
 </html>
