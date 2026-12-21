@@ -327,6 +327,12 @@ let current = -1;
 const diaryPageTemplate = document.getElementById("page").innerHTML;
 function showEntry(index) {
   current = index;
+  if (current > 0) {
+  const flipSound = document.getElementById("pageFlipSound");
+  flipSound.currentTime = 0;
+  flipSound.volume = 0.7;
+  flipSound.play().catch(() => {});
+}
   const music = document.getElementById("diaryMusic");
 if (music.paused) {
   music.volume = 0.25;
