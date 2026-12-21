@@ -394,6 +394,14 @@ function showDiaryEnding() {
 
 
 function showExpeditionRelease() {
+  const diaryMusic = document.getElementById("diaryMusic");
+const revealMusic = document.getElementById("revealMusic");
+
+revealMusic.pause();
+
+if (diaryMusic.paused) {
+  diaryMusic.play().catch(() => {});
+}
   document.getElementById("page").innerHTML =
     "<div class='header'>EXPEDITIONSFREIGABE · DEZEMBER 1937</div>" +
     "<img src='images/expeditionsfreigabe.png' alt='Historische Expeditionskarte mit Hut, Peitsche und Kompass' class='expedition-image'>" +
@@ -416,6 +424,13 @@ function showExpeditionRelease() {
 
 
 function showGameReveal() {
+  const diaryMusic = document.getElementById("diaryMusic");
+const revealMusic = document.getElementById("revealMusic");
+
+diaryMusic.pause();
+revealMusic.currentTime = 0;
+revealMusic.volume = 0.35;
+revealMusic.play().catch(() => {});
   document.getElementById("page").innerHTML =
     "<div class='header'>EXPEDITIONSZIEL · FREIGEGEBEN</div>" +
     "<h2>Indiana Jones und der Große Kreis</h2>" +
