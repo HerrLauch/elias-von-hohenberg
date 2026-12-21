@@ -325,6 +325,18 @@ note: "Was ich begonnen habe, muss jemand anderes zu Ende bringen."
 ];
 
 let current = -1;
+  // Alle Bilder im Hintergrund vorladen
+const imagesToPreload = [
+  ...entries.map(entry => entry.image),
+  "images/expeditionsfreigabe.png",
+  "images/indiana-jones-ps5.jpg",
+  "images/orden-der-riesen.jpg"
+].filter(Boolean);
+
+imagesToPreload.forEach(path => {
+  const img = new Image();
+  img.src = path;
+});
 const diaryPageTemplate = document.getElementById("page").innerHTML;
 function showEntry(index) {
   current = index;
