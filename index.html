@@ -335,24 +335,72 @@ if (entry.image) {
     "Eintrag " + (index + 1) + " von " + entries.length;
 }
 
+
 function nextEntry() {
   if (current < entries.length - 1) {
     showEntry(current + 1);
   } else {
-    document.getElementById("page").innerHTML =
-      "<div class='header'>Expeditionsfreigabe · Dezember 1937</div>" +
-      "<h2>Das Vermächtnis lebt weiter</h2>" +
-      "<div class='line'></div>" +
-      "<p>Die Aufzeichnungen von Dr. Elias von Hohenberg enden an dieser Stelle.</p>" +
-      "<p>Seine Forschungen waren kein Irrtum. Der Orden der Riesen ist offenbar noch immer auf der Suche.</p>" +
-      "<p>Die Spur führt nun zu Ihnen. Was Elias begonnen hat, liegt jetzt in Ihren Händen.</p>" +
-      "<h2>Es ist Zeit für ein Abenteuer.</h2>";
+    showDiaryEnding();
   }
 }
 
-function previousEntry() {
-  if (current > 0) showEntry(current - 1);
+function showDiaryEnding() {
+  document.getElementById("page").innerHTML =
+    "<div class='header'>Expeditionsfreigabe · Dezember 1937</div>" +
+    "<h2>Das Vermächtnis lebt weiter</h2>" +
+    "<div class='line'></div>" +
+    "<p>Die Aufzeichnungen von Dr. Elias von Hohenberg enden an dieser Stelle.</p>" +
+    "<p>Seine Forschungen waren kein Irrtum. Der Orden der Riesen ist offenbar noch immer auf der Suche.</p>" +
+    "<p>Die Spur führt nun zu Ihnen. Was Elias begonnen hat, liegt jetzt in Ihren Händen.</p>" +
+    "<h2>Es ist Zeit für ein Abenteuer.</h2>" +
+    "<div class='navigation'>" +
+    "<button onclick='showExpeditionRelease()'>Umschlag öffnen</button>" +
+    "</div>";
 }
+
+function showExpeditionRelease() {
+  document.getElementById("page").innerHTML =
+    "<div class='header'>EXPEDITIONSFREIGABE · DEZEMBER 1937</div>" +
+    "<h2>Ihre nächste Expedition beginnt</h2>" +
+    "<div class='line'></div>" +
+    "<p>Die Untersuchungen sind abgeschlossen. Die Hinweise wurden entschlüsselt. Die Aufzeichnungen des verschollenen Dr. Elias von Hohenberg befinden sich nun in Ihren Händen.</p>" +
+    "<p>Doch dies ist nicht das Ende Ihrer Reise. Es ist der Anfang.</p>" +
+    "<h2>Ihre nächste Expedition führt Sie in die Welt von Indiana Jones.</h2>" +
+    "<p>Ein Abenteuer voller vergessener Geheimnisse, gefährlicher Entdeckungen und einer Verschwörung, die weit über das hinausgeht, was bisher bekannt ist.</p>" +
+    "<p><strong>Ihr Auftrag:</strong></p>" +
+    "<p>Entdecken Sie die Geheimnisse des Großen Kreises. Stellen Sie sich dem Orden der Riesen. Und finden Sie heraus, was seit Jahrhunderten verborgen liegt.</p>" +
+    "<h2>DAS ABENTEUER WARTET.</h2>" +
+    "<div class='navigation'>" +
+    "<button onclick='showGameReveal()'>Expeditionsziel enthüllen</button>" +
+    "</div>";
+}
+
+function showGameReveal() {
+  document.getElementById("page").innerHTML =
+    "<div class='header'>EXPEDITIONSZIEL · FREIGEGEBEN</div>" +
+    "<h2>Indiana Jones und der Große Kreis</h2>" +
+    "<div class='line'></div>" +
+    "<p>Ihre nächste Reise führt Sie zu vergessenen Orten, geheimnisvollen Artefakten und einer Verschwörung, die den Lauf der Geschichte verändern könnte.</p>" +
+    "<h2>Für PlayStation 5</h2>" +
+    "<p>Ihre neue Expedition wartet bereits auf Sie.</p>" +
+    "<div class='navigation'>" +
+    "<button onclick='showDlcReveal()'>Eine letzte Akte öffnen</button>" +
+    "</div>";
+}
+
+function showDlcReveal() {
+  document.getElementById("page").innerHTML =
+    "<div class='header'>GEHEIME ZUSATZAKTE · DEZEMBER 1937</div>" +
+    "<h2>Ihre Expedition ist noch nicht vorbei ...</h2>" +
+    "<div class='line'></div>" +
+    "<p>Zusätzlich erwartet Sie eine weitere Herausforderung:</p>" +
+    "<h2>Der Orden des Riesen</h2>" +
+    "<p>Die Erweiterung zum Abenteuer – als zusätzlicher DLC.</p>" +
+    "<p>Möge Ihre nächste Entdeckung die größte von allen sein.</p>" +
+    "<div class='line'></div>" +
+    "<h2>Gute Reise, Dr. Jones.</h2>";
+}
+
 </script>
 
 </body>
