@@ -160,7 +160,15 @@ button:disabled {
   border: 5px solid #98774c;
   box-shadow: 0 5px 15px #38281755;
 }
-
+.expedition-image {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  margin: 20px auto 30px;
+  border: 5px solid #98774c;
+  box-shadow: 0 5px 15px #38281755;
+}
 @media(max-width: 600px) {
   body { padding: 8px; }
   .book {
@@ -382,6 +390,7 @@ function showDiaryEnding() {
 function showExpeditionRelease() {
   document.getElementById("page").innerHTML =
     "<div class='header'>EXPEDITIONSFREIGABE · DEZEMBER 1937</div>" +
+    "<img src='images/expeditionsfreigabe.png' alt='Historische Expeditionskarte mit Hut, Peitsche und Kompass' class='expedition-image'>" +
     "<h2>Ihre nächste Expedition beginnt</h2>" +
     "<div class='line'></div>" +
     "<p>Die Untersuchungen sind abgeschlossen. Die Hinweise wurden entschlüsselt. Die Aufzeichnungen des verschollenen Dr. Elias von Hohenberg befinden sich nun in Ihren Händen.</p>" +
