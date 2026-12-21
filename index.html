@@ -194,7 +194,7 @@ p {
 </head>
 
 <body>
-
+<audio id="diaryMusic" src="audio/desert-travels.mp3" loop preload="auto"></audio>
 <main class="book" id="app">
   <section class="cover" id="cover">
     <div class="symbol">✧</div>
@@ -325,6 +325,11 @@ let current = -1;
 const diaryPageTemplate = document.getElementById("page").innerHTML;
 function showEntry(index) {
   current = index;
+  const music = document.getElementById("diaryMusic");
+if (music.paused) {
+  music.volume = 0.25;
+  music.play().catch(() => {});
+}
   document.getElementById("page").innerHTML = diaryPageTemplate;
   document.getElementById("cover").classList.add("hidden");
   document.getElementById("page").classList.remove("hidden");
