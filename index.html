@@ -305,9 +305,10 @@ note: "Was ich begonnen habe, muss jemand anderes zu Ende bringen."
 ];
 
 let current = -1;
-
+const diaryPageTemplate = document.getElementById("page").innerHTML;
 function showEntry(index) {
   current = index;
+  document.getElementById("page").innerHTML = diaryPageTemplate;
   document.getElementById("cover").classList.add("hidden");
   document.getElementById("page").classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
