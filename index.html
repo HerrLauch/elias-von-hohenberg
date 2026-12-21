@@ -310,6 +310,7 @@ function showEntry(index) {
   current = index;
   document.getElementById("cover").classList.add("hidden");
   document.getElementById("page").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 
   const entry = entries[index];
   document.getElementById("date").textContent = entry.date;
