@@ -428,9 +428,12 @@ function showGameReveal() {
 const revealMusic = document.getElementById("revealMusic");
 
 diaryMusic.pause();
-revealMusic.currentTime = 0;
+
 revealMusic.volume = 0.35;
-revealMusic.play().catch(() => {});
+
+if (revealMusic.paused) {
+  revealMusic.play().catch(() => {});
+}
   document.getElementById("page").innerHTML =
     "<div class='header'>EXPEDITIONSZIEL · FREIGEGEBEN</div>" +
     "<h2>Indiana Jones und der Große Kreis</h2>" +
