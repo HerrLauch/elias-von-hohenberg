@@ -409,6 +409,10 @@ revealMusic.pause();
 if (diaryMusic.paused) {
   diaryMusic.play().catch(() => {});
 }
+  const envelopeSound = document.getElementById("envelopeSound");
+envelopeSound.currentTime = 0;
+envelopeSound.volume = 0.8;
+envelopeSound.play().catch(() => {});
   document.getElementById("page").innerHTML =
     "<div class='header'>EXPEDITIONSFREIGABE · DEZEMBER 1937</div>" +
     "<img src='images/expeditionsfreigabe.png' alt='Historische Expeditionskarte mit Hut, Peitsche und Kompass' class='expedition-image'>" +
