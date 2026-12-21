@@ -344,6 +344,7 @@ function nextEntry() {
   }
 }
 
+
 function showDiaryEnding() {
   document.getElementById("page").innerHTML =
     "<div class='header'>Expeditionsfreigabe · Dezember 1937</div>" +
@@ -354,9 +355,12 @@ function showDiaryEnding() {
     "<p>Die Spur führt nun zu Ihnen. Was Elias begonnen hat, liegt jetzt in Ihren Händen.</p>" +
     "<h2>Es ist Zeit für ein Abenteuer.</h2>" +
     "<div class='navigation'>" +
+    "<button onclick='showEntry(entries.length - 1)'>Zurückblättern</button>" +
     "<button onclick='showExpeditionRelease()'>Umschlag öffnen</button>" +
     "</div>";
 }
+
+
 
 function showExpeditionRelease() {
   document.getElementById("page").innerHTML =
@@ -371,9 +375,12 @@ function showExpeditionRelease() {
     "<p>Entdecken Sie die Geheimnisse des Großen Kreises. Stellen Sie sich dem Orden der Riesen. Und finden Sie heraus, was seit Jahrhunderten verborgen liegt.</p>" +
     "<h2>DAS ABENTEUER WARTET.</h2>" +
     "<div class='navigation'>" +
+    "<button onclick='showDiaryEnding()'>Zurückblättern</button>" +
     "<button onclick='showGameReveal()'>Expeditionsziel enthüllen</button>" +
     "</div>";
 }
+
+
 
 function showGameReveal() {
   document.getElementById("page").innerHTML =
@@ -384,10 +391,10 @@ function showGameReveal() {
     "<h2>Für PlayStation 5</h2>" +
     "<p>Ihre neue Expedition wartet bereits auf Sie.</p>" +
     "<div class='navigation'>" +
+    "<button onclick='showExpeditionRelease()'>Zurückblättern</button>" +
     "<button onclick='showDlcReveal()'>Eine letzte Akte öffnen</button>" +
     "</div>";
 }
-
 function showDlcReveal() {
   document.getElementById("page").innerHTML =
     "<div class='header'>GEHEIME ZUSATZAKTE · DEZEMBER 1937</div>" +
@@ -398,7 +405,10 @@ function showDlcReveal() {
     "<p>Die Erweiterung zum Abenteuer – als zusätzlicher DLC.</p>" +
     "<p>Möge Ihre nächste Entdeckung die größte von allen sein.</p>" +
     "<div class='line'></div>" +
-    "<h2>Gute Reise, Dr. Jones.</h2>";
+    "<h2>Gute Reise, Dr. Jones.</h2>" +
+    "<div class='navigation'>" +
+    "<button onclick='showGameReveal()'>Zurückblättern</button>" +
+    "</div>";
 }
 function previousEntry() {
   if (current > 0) showEntry(current - 1);
