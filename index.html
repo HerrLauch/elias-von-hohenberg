@@ -151,6 +151,15 @@ button:disabled {
   border: 5px solid #98774c;
   box-shadow: 0 5px 15px #38281755;
 }
+  .reveal-image {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 25px auto;
+  border: 5px solid #98774c;
+  box-shadow: 0 5px 15px #38281755;
+}
 
 @media(max-width: 600px) {
   body { padding: 8px; }
@@ -395,6 +404,7 @@ function showGameReveal() {
   document.getElementById("page").innerHTML =
     "<div class='header'>EXPEDITIONSZIEL · FREIGEGEBEN</div>" +
     "<h2>Indiana Jones und der Große Kreis</h2>" +
+    "<img src='images/indiana-jones-ps5.jpg' alt='Indiana Jones und der Große Kreis für PlayStation 5' class='reveal-image'>" +
     "<div class='line'></div>" +
     "<p>Ihre nächste Reise führt Sie zu vergessenen Orten, geheimnisvollen Artefakten und einer Verschwörung, die den Lauf der Geschichte verändern könnte.</p>" +
     "<h2>Für PlayStation 5</h2>" +
