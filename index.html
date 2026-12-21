@@ -365,6 +365,7 @@ function showDiaryEnding() {
     "<button onclick='showEntry(entries.length - 1)'>Zurückblättern</button>" +
     "<button onclick='showExpeditionRelease()'>Umschlag öffnen</button>" +
     "</div>";
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 
@@ -385,6 +386,7 @@ function showExpeditionRelease() {
     "<button onclick='showDiaryEnding()'>Zurückblättern</button>" +
     "<button onclick='showGameReveal()'>Expeditionsziel enthüllen</button>" +
     "</div>";
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 
@@ -401,6 +403,7 @@ function showGameReveal() {
     "<button onclick='showExpeditionRelease()'>Zurückblättern</button>" +
     "<button onclick='showDlcReveal()'>Eine letzte Akte öffnen</button>" +
     "</div>";
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function showDlcReveal() {
   document.getElementById("page").innerHTML =
