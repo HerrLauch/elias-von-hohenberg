@@ -390,21 +390,35 @@ note: "Was ich begonnen habe, muss jemand anderes zu Ende bringen."
 ];
 
 let current = -1;
-  function unlockDiary() {
+function unlockDiary() {
   const input = document.getElementById("accessCode");
   const message = document.getElementById("codeMessage");
+
+  const wrongSound = document.getElementById("wrongAnswerSound");
+  const bookSound = document.getElementById("bookOpenSound");
 
   const answer = input.value.trim().toUpperCase();
 
   if (answer === "RELIKT") {
+    wrongSound.pause();
+
+    bookSound.currentTime = 0;
+    bookSound.volume = 0.7;
+    bookSound.play().catch(() => {});
+
     message.textContent = "Zugang bestätigt. Die Aufzeichnungen werden freigegeben ...";
 
     setTimeout(() => {
       showEntry(0);
-    }, 1000);
+    }, 1200);
 
   } else {
+    wrongSound.currentTime = 0;
+    wrongSound.volume = 0.2;
+    wrongSound.play().catch(() => {});
+
     message.textContent = "Der Zugang bleibt versiegelt. Das Lösungswort ist nicht korrekt.";
+
     input.value = "";
     input.focus();
   }
